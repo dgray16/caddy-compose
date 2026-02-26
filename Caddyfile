@@ -1,0 +1,12 @@
+:80 {
+    rate_limit {
+        zone zone-1 {
+            key {remote_host}   # limit per client IP
+            events 1
+            window 1s
+        }
+    }
+
+    root * /usr/share/caddy
+    file_server
+}
